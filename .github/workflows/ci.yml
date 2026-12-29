@@ -41,7 +41,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --only-shell chromium
       - run: npx playwright test --repeat-each="${REPEAT_EACH:-1}"
         env:
           REPEAT_EACH: ${{ inputs.repeat_each }}
