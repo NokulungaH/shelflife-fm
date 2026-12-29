@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShelfLife.fm | Ordinary rooms that don't exist</title>
+  <meta name="description" content="Rain on a tin roof, a late-night laundromat, crickets on a veranda. Ordinary rooms, zero commentary, every sound made by your browser.">
+
+  <!-- Keeps the site out of search engines. Remove (and update robots.txt) to make it findable. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <meta property="og:title" content="ShelfLife.fm">
+  <meta property="og:description" content="Ordinary rooms that don't exist. Every sound is made by your browser.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>ShelfLife.fm</h1>
+    <div class="settings">
+      <label>Volume <input id="volume" type="range" min="0" max="100" value="80"></label>
+      <label>Sleep
+        <select id="sleep">
+          <option value="0">Off</option>
+          <option value="15">15 min</option>
+          <option value="30">30 min</option>
+          <option value="60">1 hour</option>
+        </select>
+      </label>
+      <span id="sleep-left"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="room" aria-label="Now playing">
+      <button class="play" id="play" type="button" aria-label="Play">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>
+        <svg class="icon-stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/></svg>
+      </button>
+      <div>
+        <p class="time" id="time"></p>
+        <h2 id="name"></h2>
+      </div>
+      <p class="message" id="message" role="alert"></p>
+    </section>
+
+    <section class="shelf" aria-label="Rooms">
+      <div class="objects">
+        <button type="button" data-room="beach" aria-label="Beachfront, before dawn">
+          <svg viewBox="0 0 64 80" aria-hidden="true"><path fill="#f6d9c4" d="M32 34c17 0 29 12 29 26 0 6-9 10-17 13v7H20v-7C12 70 3 66 3 60c0-14 12-26 29-26z"/><path fill="none" stroke="#c98468" stroke-width="2.5" stroke-linecap="round" d="M32 40v32M22 42l5 30M42 42l-5 30M12 49l11 23M52 49L41 72"/></svg>
+        </button>
+        <button type="button" data-room="wind" aria-label="Empty house, wind outside">
+          <svg viewBox="0 0 64 80" aria-hidden="true"><path stroke="#fff3d6" stroke-width="4" stroke-linecap="round" d="M32 28v50"/><path fill="#ffd166" d="M32 28L10 28 18 8zM32 28l22 0-8 20z"/><path fill="#ef6f51" d="M32 28L32 4l20 8zM32 28v24l-20-8z"/><circle cx="32" cy="28" r="4" fill="#3d2a10"/></svg>
+        </button>
+        <button type="button" data-room="rain" aria-label="Tin roof, steady rain">
+          <svg viewBox="0 0 64 80" aria-hidden="true"><path fill="none" stroke="#dbe6ea" stroke-width="3" d="M10 40C10 10 54 10 54 40"/><path fill="#eef4f5" d="M7 38h50l-7 42H14z"/><path fill="#7fb4c4" d="M7 38h50l-1.200 7H8.200z"/><path fill="#c5d5da" d="M10.500 58h43l-.7 4H11.200z"/></svg>
+        </button>
+        <button type="button" data-room="veranda" aria-label="Veranda, crickets">
+          <svg viewBox="0 0 64 80" aria-hidden="true"><path fill="none" stroke="#1a2b1f" stroke-width="3" d="M18 30C18 6 46 6 46 30"/><path fill="#1a2b1f" d="M20 24h24l4 8H16zM14 70h36v10H14z"/><path fill="#ffe9a8" d="M18 32h28l3 38H15z"/><path fill="#f79a2e" d="M32 42c6 9 8 13 8 18a8 8 0 0 1-16 0c0-5 2-9 8-18z"/></svg>
+        </button>
+        <button type="button" data-room="shop" aria-label="Corner shop, after closing">
+          <svg viewBox="0 0 64 80" aria-hidden="true"><path fill="#f4b740" d="M26 6h12v5H26z"/><path fill="#5fae7b" d="M27 11h10v14c0 8 9 9 9 20v31a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V45c0-11 9-12 9-20z"/><path fill="#fff" d="M18 48h28v17H18z"/><path fill="#d8412f" d="M18 54h28v5H18z"/></svg>
+        </button>
+        <button type="button" data-room="laundromat" aria-label="Laundromat, one dryer left">
+          <svg viewBox="0 0 64 80" aria-hidden="true"><path fill="#ff8a5c" d="M9 22h46v58H9z"/><path fill="#ffb18f" d="M9 22l6-9h46l-6 9z"/><path fill="#d9663a" d="M55 22l6-9v58l-6 9z"/><circle cx="32" cy="50" r="17" fill="#fff"/><path fill="none" stroke="#1f6a70" stroke-width="4" stroke-linecap="round" d="M21 50c4-6 7-6 11 0s7 6 11 0"/></svg>
+        </button>
+      </div>
+      <div class="plank">
+        <input id="dial" type="range" min="0" max="5" step="0.01" value="0" aria-label="Tune between rooms">
+        <div class="hours" aria-hidden="true"><span>04:50</span><span>11:05</span><span>15:20</span><span>20:10</span><span>22:15</span><span>02:40</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Ordinary rooms that don't exist. No recordings: your browser is making every sound right now.</p>
+    <p>Built by Nokulunga Hlongwa</p>
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
