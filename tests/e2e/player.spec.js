@@ -2,8 +2,9 @@ const { test, expect } = require('@playwright/test');
 
 const name = (page) => page.getByRole('heading', { level: 2 });
 const state = (page, value) => expect(page.locator('body')).toHaveAttribute('data-state', value);
+// The browser runs on South African time (see playwright.config.js), so times are given in it.
 const at = async (page, time) => {
-  await page.clock.install({ time: new Date(`2026-01-05T${time}`) });
+  await page.clock.install({ time: new Date(`2026-01-05T${time}+02:00`) });
   await page.goto('./');
 };
 
