@@ -130,7 +130,18 @@ main { flex: 1; display: flex; flex-direction: column; }
   border-bottom: 10px solid var(--color-wood-edge);
   color: var(--color-ink);
 }
-.hours { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; font-weight: 600; font-size: clamp(.875rem, 1.6vw, 1rem); font-variant-numeric: tabular-nums; }
+/* Shelf labels: the room you are in gets a white paper tag */
+.labels { display: grid; grid-template-columns: repeat(6, 1fr); justify-items: center; }
+.labels span {
+  padding: 5px 14px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: clamp(.8125rem, 1.6vw, 1.0625rem);
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color .3s ease;
+}
+.labels .is-current { background: var(--color-text); box-shadow: 0 2px 0 var(--color-wood-edge); }
 
 #dial {
   --thumb: 14px;
@@ -167,4 +178,5 @@ footer {
 @media (max-width: 420px) {
   .settings { gap: 8px 16px; }
   #volume { width: 72px; }
+  .labels span { padding-inline: 3px; }
 }

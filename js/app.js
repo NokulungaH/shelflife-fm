@@ -6,6 +6,7 @@
   const volumeEl = $('volume');
   const sleepEl = $('sleep');
   const objects = [...document.querySelectorAll('[data-room]')];
+  const labels = [...document.querySelectorAll('.labels span')];
 
   const LOOKAHEAD = 2.5; // seconds booked ahead, so a busy or hidden tab doesn't stutter
   const DRAG = 0.12; // fade speeds, in seconds
@@ -142,6 +143,7 @@
     objects.forEach((el, i) => {
       if (i === current) el.setAttribute('aria-current', 'true');
       else el.removeAttribute('aria-current');
+      labels[i].classList.toggle('is-current', i === current);
     });
   }
 
@@ -158,10 +160,9 @@
   }
 
   playButton.addEventListener('click', () => (playing ? stop() : play()));
-  objects.forEach((el, i) => el.addEventListener('click', () => {
-    tune(i, JUMP);
-    play();
-  }));
+  const pick = (i) => { tune(i, JUMP); play(); };
+  objects.forEach((el, i) => el.addEventListener('click', () => pick(i)));
+  labels.forEach((el, i) => el.addEventListener('click', () => pick(i))); // mouse and touch extra; the objects are the real buttons
 
   // Dragging mixes the two nearest rooms; letting go settles on one.
   dial.addEventListener('input', () => tune(Number(dial.value), DRAG));

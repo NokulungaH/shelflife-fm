@@ -5,12 +5,12 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   // In shelf order. `from` is the listener's hour at which a room becomes the opening one.
   const ROOMS = [
-    { id: 'beach', name: 'Beachfront, before dawn', time: '04:50', from: 4 },
-    { id: 'wind', name: 'Empty house, wind outside', time: '11:05', from: 9 },
-    { id: 'rain', name: 'Tin roof, steady rain', time: '15:20', from: 14 },
-    { id: 'veranda', name: 'Veranda, crickets', time: '20:10', from: 19 },
-    { id: 'shop', name: 'Corner shop, after closing', time: '22:15', from: 21 },
-    { id: 'laundromat', name: 'Laundromat, one dryer left', time: '02:40', from: 0 },
+    { id: 'beach', name: 'Beachfront, before dawn', time: '04:50 in the morning', from: 4 },
+    { id: 'wind', name: 'Empty house, wind outside', time: '11:05 in the morning', from: 9 },
+    { id: 'rain', name: 'Tin roof, steady rain', time: '15:20 in the afternoon', from: 14 },
+    { id: 'veranda', name: 'Veranda, crickets', time: '20:10 in the evening', from: 19 },
+    { id: 'shop', name: 'Corner shop, after closing', time: '22:15 at night', from: 21 },
+    { id: 'laundromat', name: 'Laundromat, one dryer left', time: '02:40 in the morning', from: 0 },
   ];
   const LAST = ROOMS.length - 1;
   const FADE_MS = 30000; // the sleep timer fades out over its last 30 seconds

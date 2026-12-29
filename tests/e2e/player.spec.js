@@ -36,6 +36,7 @@ test('picking an object tunes to its room and starts it', async ({ page }) => {
   await lantern.click();
   await expect(name(page)).toHaveText('Veranda, crickets');
   await expect(lantern).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('.labels .is-current')).toHaveText('Crickets');
   await expect(page.locator('[aria-current]')).toHaveCount(1);
   await state(page, 'playing');
 });
@@ -48,7 +49,7 @@ test('arrow keys on the dial move one room at a time and stop at the ends', asyn
   await expect(dial).toHaveValue('0');
   await page.keyboard.press('ArrowRight');
   await expect(dial).toHaveValue('1');
-  await expect(dial).toHaveAttribute('aria-valuetext', 'Empty house, wind outside, 11:05');
+  await expect(dial).toHaveAttribute('aria-valuetext', 'Empty house, wind outside, 11:05 in the morning');
   await page.keyboard.press('End');
   await expect(name(page)).toHaveText('Laundromat, one dryer left');
 });
