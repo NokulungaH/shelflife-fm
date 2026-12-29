@@ -1,7 +1,11 @@
 # ShelfLife.fm
 
+[![CI](https://github.com/NokulungaH/shelflife-fm/actions/workflows/ci.yml/badge.svg)](https://github.com/NokulungaH/shelflife-fm/actions/workflows/ci.yml)
+
 Ordinary rooms that don't exist: rain on a tin roof, crickets on a veranda, a
 laundromat with one dryer left. Zero commentary.
+
+Live: https://nokulungah.github.io/shelflife-fm/
 
 There are no recordings. The browser makes every sound from noise and simple tones with
 the Web Audio API. Plain HTML, CSS and JavaScript, no libraries, no build step.
